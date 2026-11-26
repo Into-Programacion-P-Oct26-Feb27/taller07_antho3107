@@ -28,51 +28,56 @@ public class Problema01 {
         double promedioEdad = 0;
         double promedioEstatura = 0;
         int contador = 0;
-        int acumulador1 = 0;
+        double acumulador1 = 0;
         double acumulador2 = 0;
-        String informe = "Listado de jugadores\n";
-      
-        while (seguir == true) { // true == true // false == true
+        String informe = "LISTADO DE JUGADORES\n";
+        String informe2 = "Las edades ingresadas son:\n";
+
+        while (seguir == true) {
             System.out.println("Ingrese el nombre del jugador");
             nombre = entrada.nextLine();
 
-            System.out.printf("Ingrese la posicion de %s\n",nombre);
-            posicion  = entrada.nextLine();
-            
+            System.out.printf("Ingrese la posicion de %s\n", nombre);
+            posicion = entrada.nextLine();
+
             System.out.printf("Ingrese la edad de %s\n", nombre);
             edad = entrada.nextInt();
-            
+
             acumulador1 = acumulador1 + edad;
 
             System.out.printf("Ingrese la estatura de %s\n", nombre);
             estatura = entrada.nextDouble();
-            
+
             acumulador2 = acumulador2 + estatura;
-            
-            informe = String.format("%s %s -%s-, edad %d, estatura %.2fcm\n",
-                    informe, nombre, posicion,
-                    edad, estatura, edad);
-            
+
+            contador = contador + 1;
+
+            informe = String.format("%s %d. %s -%s-, edad %d, "
+                    + "estatura %.2fcm\n",
+                    informe, contador, nombre, posicion,
+                    edad, estatura);
+
+            informe2 = String.format("%s %d\n", informe2, edad);
+
             String salir;
 
             entrada.nextLine();
 
             System.out.println("Desea ingresar mas jugadores, ingrese si.");
             salir = entrada.nextLine();
-            if (salir.equals("no")) {
+            if (!salir.equals("si")) {
                 seguir = false;
             }
-            
-            contador = contador + 1;
+
         }
-        
+
         promedioEdad = acumulador1 / contador;
         promedioEstatura = acumulador2 / contador;
-        
-        informe = String.format("%sPromedio de edades: %.2f\n"
+
+        informe = String.format("%s%sPromedio de edades: %.2f\n"
                 + "Promedio de estaturas: %.2f\n",
-                informe, promedioEdad, promedioEstatura);
-       
+                informe, informe2, promedioEdad, promedioEstatura);
+
         System.out.printf("%s\n", informe);
 
     }
