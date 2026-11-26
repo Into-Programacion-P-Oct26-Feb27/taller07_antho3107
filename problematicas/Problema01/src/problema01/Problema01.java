@@ -53,7 +53,7 @@ public class Problema01 {
             contador = contador + 1;
 
             informe = String.format("%s %d. %s -%s-, edad %d, "
-                    + "estatura %.2fcm\n",
+                    + "estatura %.2f\n",
                     informe, contador, nombre, posicion,
                     edad, estatura);
 
