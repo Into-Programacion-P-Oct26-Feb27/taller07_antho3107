@@ -2,6 +2,7 @@
 ## Parte 1
 
 ### Taller 7 (Laboratorio): Construcción de programas usando estructuras de control repetitivas (while)
+Anthony Ruiz y Renato Villavicencio
 * Por cada problemática crear un proyecto en Netbeans.
 * Cada proyecto de Netbeans debe ir en la carpeta **problematicas**
 
